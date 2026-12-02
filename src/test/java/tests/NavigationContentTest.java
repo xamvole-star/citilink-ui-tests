@@ -11,7 +11,14 @@ public class NavigationContentTest extends TestBase {
     @Test
     @DisplayName("Проверка открытия главной страницы ситилик")
     void navigationContentTest() {
-        mainPage.openPage();
+        mainPage.openPage()
+                .loginButton()
+                .headerString("Журнал")
+                .headerString("Акции")
+                .headerString("Доставка")
+                .headerString("Магазины")
+                .headerString("Конфигуратор ПК")
+                .headerString("Обратная связь");
 
 
     }
