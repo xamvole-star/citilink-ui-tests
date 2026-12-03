@@ -10,7 +10,13 @@ import static com.codeborne.selenide.Selenide.open;
 
 public class MainPage {
 
-    private final SelenideElement acceptCookiesButton = $("[data-meta-name='UserButtonContainer']"), headerTopLinks = $("[data-meta-name='HeaderTopLinks']"), checkLoginButton = $(byText("Я согласен")), citySelectionButton = $("[data-meta-name='CityChangeButton']"), citySearchInput = $("[name='search-city']"), citySelectionPopup = $("[data-meta-name='CityChangePopup']"), catalogButton = $("[data-meta-name='DesktopHeaderFixed__catalog-menu']");
+    private final SelenideElement acceptCookiesButton = $("[data-meta-name='UserButtonContainer']"),
+            headerTopLinks = $("[data-meta-name='HeaderTopLinks']"),
+            checkLoginButton = $(byText("Я согласен")),
+            citySelectionButton = $("[data-meta-name='CityChangeButton']"),
+            citySearchInput = $("[name='search-city']"),
+            citySelectionPopup = $("[data-meta-name='CityChangePopup']"),
+            catalogButton = $("[data-meta-name='DesktopHeaderFixed__catalog-menu']");
 
 
     @Step("Открытие главной страницы")
