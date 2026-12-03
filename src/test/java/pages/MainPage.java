@@ -10,13 +10,7 @@ import static com.codeborne.selenide.Selenide.open;
 
 public class MainPage {
 
-    private final SelenideElement
-            loginButton = $("[data-meta-name='UserButtonContainer']"),
-            headerTopLinks = $("[data-meta-name='HeaderTopLinks']"),
-            checkLoginButton = $(byText("Я согласен")),
-            citySelectionButton = $("[data-meta-name='CityChangeButton']"),
-            citySearchInput = $("[name='search-city']"),
-            citySelectionPopup = $("[data-meta-name='CityChangePopup']");
+    private final SelenideElement acceptCookiesButton = $("[data-meta-name='UserButtonContainer']"), headerTopLinks = $("[data-meta-name='HeaderTopLinks']"), checkLoginButton = $(byText("Я согласен")), citySelectionButton = $("[data-meta-name='CityChangeButton']"), citySearchInput = $("[name='search-city']"), citySelectionPopup = $("[data-meta-name='CityChangePopup']"), catalogButton = $("[data-meta-name='DesktopHeaderFixed__catalog-menu']");
 
 
     @Step("Открытие главной страницы")
@@ -27,14 +21,14 @@ public class MainPage {
 
     @Step("Проверка кнопки входа")
     public MainPage checkLoginButton() {
-        loginButton.shouldBe(visible).shouldHave(text("Войти"));
+        acceptCookiesButton.shouldBe(visible).shouldHave(text("Войти"));
         return this;
 
     }
 
     @Step("Нажатие кнопки логин")
     public MainPage loginButton() {
-        loginButton.click();
+        acceptCookiesButton.click();
         return this;
     }
 
@@ -46,8 +40,7 @@ public class MainPage {
 
     @Step("Принятие cookie-баннера при его наличии")
     public MainPage acceptCookies() {
-        if (
-                checkLoginButton.isDisplayed()) {
+        if (checkLoginButton.isDisplayed()) {
             checkLoginButton.click();
         }
         return this;
@@ -63,9 +56,15 @@ public class MainPage {
             citySelectionPopup.$(byText(city)).click();
 //           $("[rel='nofollow']").shouldBe(text(city)).click(); странный локатор вышел
         }
-
+        citySelectionButton.shouldHave(exactText(city));
         return this;
-
     }
 
+    @Step("Проверки верхних кнопок меню")
+    public MainPage checkCatalog(String catalogName) {
+        catalogButton.shouldBe(visible).shouldHave(text(catalogName));
+        return this;
+    }
 }
+
+

@@ -9,20 +9,24 @@ public class NavigationContentTest extends TestBase {
     MainPage mainPage = new MainPage();
 
     @Test
-    @DisplayName("Проверка открытия главной страницы ситилик")
+    @DisplayName("Проверка элементов навигации Ситилинк")
     void navigationContentTest() {
         mainPage.openPage()
+                .acceptCookies()
+                .selectCity("Арсеньев")
+                .acceptCookies()
+
+                // Проверка верхней навигации
                 .checkHeaderText("Журнал")
                 .checkHeaderText("Акции")
                 .checkHeaderText("Доставка")
                 .checkHeaderText("Магазины")
                 .checkHeaderText("Конфигуратор ПК")
-                .checkHeaderText("Магазины")
                 .checkHeaderText("Обратная связь")
-                .checkLoginButton()
-                .acceptCookies()
-                .selectCity("Москва");
 
+                // Проверка основных кнопок
+                .checkLoginButton()
+                .checkCatalog("Каталог товаров");
 
     }
 
