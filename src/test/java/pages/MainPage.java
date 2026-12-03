@@ -3,8 +3,8 @@ package pages;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.Selenide.open;
 
@@ -12,7 +12,11 @@ public class MainPage {
 
     private final SelenideElement
             loginButton = $("[data-meta-name='UserButtonContainer']"),
-            headerString = $("[data-meta-name='HeaderTopLinks']");
+            headerTopLinks = $("[data-meta-name='HeaderTopLinks']"),
+            checkLoginButton = $(byText("Я согласен")),
+            citySelectionButton = $("[data-meta-name='CityChangeButton']"),
+            citySearchInput = $("[name='search-city']"),
+            citySelectionPopup = $("[data-meta-name='CityChangePopup']");
 
 
     @Step("Открытие главной страницы")
@@ -22,7 +26,7 @@ public class MainPage {
     }
 
     @Step("Проверка кнопки входа")
-    public MainPage chechLoginButton() {
+    public MainPage checkLoginButton() {
         loginButton.shouldBe(visible).shouldHave(text("Войти"));
         return this;
 
@@ -34,11 +38,34 @@ public class MainPage {
         return this;
     }
 
-    @Step("Проверка загрузки страницы, появления верхней надписи")
-    public MainPage headerString(String value) {
-        headerString.shouldBe(visible).shouldHave(text(value));
+    @Step("Проверка загрузки страницы, загрузка хедеров")
+    public MainPage checkHeaderText(String value) {
+        headerTopLinks.shouldBe(visible).shouldHave(text(value));
         return this;
     }
 
+    @Step("Принятие cookie-баннера при его наличии")
+    public MainPage acceptCookies() {
+        if (
+                checkLoginButton.isDisplayed()) {
+            checkLoginButton.click();
+        }
+        return this;
+    }
+
+    @Step("Проверка выбора города Владивосток")
+    public MainPage selectCity(String city) {
+
+        if (!citySelectionButton.has(exactText(city))) {
+            citySelectionButton.click();
+            citySelectionPopup.shouldBe(visible);
+            citySearchInput.setValue(city);
+            citySelectionPopup.$(byText(city)).click();
+//           $("[rel='nofollow']").shouldBe(text(city)).click(); странный локатор вышел
+        }
+
+        return this;
+
+    }
 
 }
