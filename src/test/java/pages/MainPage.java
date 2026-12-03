@@ -15,11 +15,17 @@ public class MainPage {
             headerString = $("[data-meta-name='HeaderTopLinks']");
 
 
-
     @Step("Открытие главной страницы")
     public MainPage openPage() {
         open("/");
         return this;
+    }
+
+    @Step("Проверка кнопки входа")
+    public MainPage chechLoginButton() {
+        loginButton.shouldBe(visible).shouldHave(text("Войти"));
+        return this;
+
     }
 
     @Step("Нажатие кнопки логин")
