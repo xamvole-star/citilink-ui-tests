@@ -90,14 +90,14 @@ public class MainPage {
 
     @Step("Проверка заголовка  подвала {value}")
     public MainPage checkFooter(String value) {
-        footerLinks.findBy(text(value)).shouldBe(visible);
+        footerTitles.findBy(text(value)).scrollTo().shouldBe(visible);
         return this;
     }
 
     @Step("Проверка ссылки подвала {value}")
-    public MainPage checkFooter(String[] expectedFooterTitles) {
+    public MainPage checkFooterLink(String[] expectedFooterTitles) {
         for (String value : expectedFooterTitles) {
-            footerTitles.findBy(text(value)).shouldBe(visible);
+            footerLinks.findBy(text(value)).scrollTo().shouldBe(visible);
         }
         return this;
     }

@@ -8,13 +8,33 @@ import testbase.TestBase;
 public class NavigationContentTest extends TestBase {
     MainPage mainPage = new MainPage();
 
-    private final String[] expectedFooterTitles = {
-            "Покупателям",
+    private final String[] footerTitlesForCustomers = {
+            "Доставка",
+            "Гарантия",
+            "Кредит и рассрочка",
+            "Конфигуратор ПК",
             "Информация",
-            "Компания",
-            "Контакты"
+            "Корпоративным клиентам",
+            "Подбор расходных материалов"
+    };
+    private final String[] footerTitlesInformation = {
+            "Акции",
+            "Клуб Ситилинк",
+            "Журнал",
+            "Обзоры",
+            "Услуги",
+            "Для вебмастеров"
     };
 
+    private final String[] footerTitleCompany =
+            {
+             "О Ситилинк",
+             "Документы",
+             "Новости",
+             "Аренда помещений",
+             "Вакансии",
+            "Сервисные центры"
+            };
 
     @Test
     @DisplayName("Проверка элементов навигации Ситилинк: {value}")
@@ -41,7 +61,11 @@ public class NavigationContentTest extends TestBase {
 
                 // Проверка подвала сайта(Footer)
                 .checkFooter("Покупателям")
-                .checkFooter(expectedFooterTitles);
+                .checkFooterLink(footerTitlesForCustomers)
+                .checkFooter("Информация")
+                .checkFooterLink(footerTitlesInformation)
+                .checkFooter("Компания")
+                .checkFooterLink(footerTitleCompany);
 
     }
 
