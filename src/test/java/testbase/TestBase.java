@@ -21,7 +21,7 @@ public class TestBase {
 //todo разобраться с обходом автоматизации гугла, не достаточно blink, похоже надо задавать браузер итд
         ChromeOptions options = new ChromeOptions(); // создаем новый объект для обхода ботов
         options.addArguments("--disable-blink-features=AutomationControlled");
-        options.setCapability("webSocketUrl", false);
+        options.setCapability("webSocketUrl", true);
         Configuration.browserCapabilities = options;
     }
 }

@@ -26,7 +26,10 @@ public class NavigationContentTest extends TestBase {
 
                 // Проверка основных кнопок
                 .checkLoginButton()
-                .checkCatalog("Каталог товаров");
+                .checkCatalog("Каталог товаров")
+                .checkButtonAviable("Избранное")
+                .checkButtonAviable("Сравнение")
+                .checkButtonAviable("Корзина");
 
     }
 

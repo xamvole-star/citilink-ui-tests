@@ -12,11 +12,12 @@ public class MainPage {
 
     private final SelenideElement acceptCookiesButton = $("[data-meta-name='UserButtonContainer']"),
             headerTopLinks = $("[data-meta-name='HeaderTopLinks']"),
-            checkLoginButton = $(byText("Я согласен")),
-            citySelectionButton = $("[data-meta-name='CityChangeButton']"),
-            citySearchInput = $("[name='search-city']"),
-            citySelectionPopup = $("[data-meta-name='CityChangePopup']"),
-            catalogButton = $("[data-meta-name='DesktopHeaderFixed__catalog-menu']");
+            checkLoginButton = $(byText("Я согласен")), //Кнопка согласия принития cookies
+            citySelectionButton = $("[data-meta-name='CityChangeButton']"), //Кнопка выбора горда
+            citySearchInput = $("[name='search-city']"), //Поле ввода поиска города
+            citySelectionPopup = $("[data-meta-name='CityChangePopup']"),//Всплывающее окно выбора города
+            catalogButton = $("[data-meta-name='DesktopHeaderFixed__catalog-menu']"), //Каталог товаров
+            wishListButton = $("[data-meta-name='WishlistButton']"); //Кнопка Избранное
 
 
     @Step("Открытие главной страницы")
@@ -44,7 +45,7 @@ public class MainPage {
         return this;
     }
 
-    @Step("Принятие cookie-баннера при его наличии")
+    @Step("Принятие cookie-баннера")
     public MainPage acceptCookies() {
         if (checkLoginButton.isDisplayed()) {
             checkLoginButton.click();
@@ -52,7 +53,7 @@ public class MainPage {
         return this;
     }
 
-    @Step("Проверка выбора города Владивосток")
+    @Step("Проверка выбора города {city}")
     public MainPage selectCity(String city) {
 
         if (!citySelectionButton.has(exactText(city))) {
@@ -60,7 +61,7 @@ public class MainPage {
             citySelectionPopup.shouldBe(visible);
             citySearchInput.setValue(city);
             citySelectionPopup.$(byText(city)).click();
-//           $("[rel='nofollow']").shouldBe(text(city)).click(); странный локатор вышел
+
         }
         citySelectionButton.shouldHave(exactText(city));
         return this;
@@ -69,6 +70,12 @@ public class MainPage {
     @Step("Проверки верхних кнопок меню")
     public MainPage checkCatalog(String catalogName) {
         catalogButton.shouldBe(visible).shouldHave(text(catalogName));
+        return this;
+    }
+
+    @Step("Проверка наличия кнопки {value}")
+    public MainPage checkButtonAviable(String value) {
+        wishListButton.shouldBe(visible);
         return this;
     }
 }
