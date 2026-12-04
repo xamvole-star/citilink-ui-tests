@@ -94,7 +94,7 @@ public class MainPage {
         return this;
     }
 
-    @Step("Проверка ссылки подвала {value}")
+    @Step("Проверка ссылки подвала")
     public MainPage checkFooterLink(String[] expectedFooterTitles) {
         for (String value : expectedFooterTitles) {
             footerLinks.findBy(text(value)).scrollTo().shouldBe(visible);
