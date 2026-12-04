@@ -22,15 +22,14 @@ public class NavigationTestData {
             "Для вебмастеров"
     };
 
-    public static final String[] FOOTERTITLECOMPANY =
-            {
-                    "О Ситилинк",
-                    "Документы",
-                    "Новости",
-                    "Аренда помещений",
-                    "Вакансии",
-                    "Сервисные центры"
-            };
+    public static final String[] FOOTERTITLECOMPANY = {
+            "О Ситилинк",
+            "Документы",
+            "Новости",
+            "Аренда помещений",
+            "Вакансии",
+            "Сервисные центры"
+    };
 
 
 }

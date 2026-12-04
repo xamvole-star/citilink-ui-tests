@@ -7,7 +7,7 @@ import testbase.TestBase;
 
 import static testdata.NavigationTestData.*;
 
-public class NavigationContentTest extends TestBase{
+public class NavigationContentTest extends TestBase {
     MainPage mainPage = new MainPage();
 
 
@@ -41,7 +41,8 @@ public class NavigationContentTest extends TestBase{
                 .checkFooterLink(FOOTERTITLESINFORMATION)
                 .checkFooter("Компания")
                 .checkFooterLink(FOOTERTITLECOMPANY)
-                .checkFooter("Контакты");
+                .checkFooter("Контакты")
+                .loginButton();
 
     }
 

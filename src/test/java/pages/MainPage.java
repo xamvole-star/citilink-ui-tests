@@ -17,10 +17,13 @@ public class MainPage {
             acceptCookiesButton = $(byText("Я согласен")), //Кнопка согласия принития cookies
             citySelectionButton = $("[data-meta-name='CityChangeButton']"), //Кнопка выбора горда
             citySearchInput = $("[name='search-city']"), //Поле ввода поиска города
-            citySelectionPopup = $("[data-meta-name='CityChangePopup']"),//Всплывающее окно выбора города
+            citySelectionPopup = $("[data-meta-name='CityChangePopup']"), //Всплывающее окно выбора города
             catalogButton = $("[data-meta-name='DesktopHeaderFixed__catalog-menu']"), //Каталог товаров
-            wishListButton = $("[data-meta-name='WishlistButton']"); //Кнопка Избранное
-            //footerAll = $("footer"); //Весь подвал сайта
+            headerButtons = loginButton.parent(); //Кнопки Войти, Избранное,Сравнение, Корзина
+
+
+
+    //footerAll = $("footer"); //Весь подвал сайта
 
     private final ElementsCollection
             footerTitles = $$("footer h5"), //Коллекция заголовков подвала
@@ -82,11 +85,9 @@ public class MainPage {
 
     @Step("Проверка наличия кнопки")
     public MainPage checkButtonAviable(String value) {
-        wishListButton.shouldBe(visible);
+        headerButtons.$(byText(value)).shouldBe(visible);
         return this;
     }
-
-
 
     @Step("Проверка заголовка  подвала {value}")
     public MainPage checkFooter(String value) {
