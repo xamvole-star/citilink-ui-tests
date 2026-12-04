@@ -42,8 +42,12 @@ public class NavigationContentTest extends TestBase {
                 .checkFooter("Компания")
                 .checkFooterLink(FOOTERTITLECOMPANY)
                 .checkFooter("Контакты")
-                .loginButton();
 
+
+                //Проверка соответсвия ссылок заголовку подвала(Footer)
+                .checkFooterSection("Покупателям", FOOTERTITLESFORCUSTOMERS)
+                .checkFooterSection("Информация", FOOTERTITLESINFORMATION)
+                .checkFooterSection("Компания", FOOTERTITLECOMPANY);
     }
 
 }

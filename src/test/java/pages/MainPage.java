@@ -22,7 +22,6 @@ public class MainPage {
             headerButtons = loginButton.parent(); //Кнопки Войти, Избранное,Сравнение, Корзина
 
 
-
     //footerAll = $("footer"); //Весь подвал сайта
 
     private final ElementsCollection
@@ -102,7 +101,19 @@ public class MainPage {
         }
         return this;
     }
-}
 
+    @Step("Провека футера, что все ссылки соответсвуют заголовку")
+    public MainPage checkFooterSection(String section, String[] links) {
+        for (String value : links) {
+            footerTitles
+                    .findBy(exactText(section))
+                    .parent()
+                    .$$("a")
+                    .findBy(exactText(value))
+                    .shouldBe(visible);
+        }
+        return this;
+    }
+}
 
 

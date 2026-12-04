@@ -15,7 +15,7 @@ public class TestBase {
         Configuration.browserSize = "1920x1080";
         Configuration.holdBrowserOpen = true; // для отладки
         Configuration.timeout = 10000;
-        Configuration.baseUrl = "https://www.citilink.ru/";
+        Configuration.baseUrl = "https://www.citilink.ru";
         Configuration.pageLoadStrategy = "eager";
 
 //todo разобраться с обходом автоматизации гугла, не достаточно blink, похоже надо задавать браузер итд
