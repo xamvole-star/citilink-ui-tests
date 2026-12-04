@@ -8,8 +8,16 @@ import testbase.TestBase;
 public class NavigationContentTest extends TestBase {
     MainPage mainPage = new MainPage();
 
+    private final String[] expectedFooterTitles = {
+            "Покупателям",
+            "Информация",
+            "Компания",
+            "Контакты"
+    };
+
+
     @Test
-    @DisplayName("Проверка элементов навигации Ситилинк")
+    @DisplayName("Проверка элементов навигации Ситилинк: {value}")
     void navigationContentTest() {
         mainPage.openPage()
                 .acceptCookies()
@@ -24,12 +32,16 @@ public class NavigationContentTest extends TestBase {
                 .checkHeaderText("Конфигуратор ПК")
                 .checkHeaderText("Обратная связь")
 
-                // Проверка основных кнопок
+                // Проверка шапки сайта(Header)
                 .checkLoginButton()
                 .checkCatalog("Каталог товаров")
                 .checkButtonAviable("Избранное")
                 .checkButtonAviable("Сравнение")
-                .checkButtonAviable("Корзина");
+                .checkButtonAviable("Корзина")
+
+                // Проверка подвала сайта(Footer)
+                .checkFooter("Покупателям")
+                .checkFooter(expectedFooterTitles);
 
     }
 

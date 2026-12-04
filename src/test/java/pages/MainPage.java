@@ -1,5 +1,6 @@
 package pages;
 
+import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
 
@@ -10,14 +11,20 @@ import static com.codeborne.selenide.Selenide.open;
 
 public class MainPage {
 
-    private final SelenideElement acceptCookiesButton = $("[data-meta-name='UserButtonContainer']"),
+    private final SelenideElement
+            loginButton = $("[data-meta-name='UserButtonContainer']"),
             headerTopLinks = $("[data-meta-name='HeaderTopLinks']"),
-            checkLoginButton = $(byText("Я согласен")), //Кнопка согласия принития cookies
+            acceptCookiesButton = $(byText("Я согласен")), //Кнопка согласия принития cookies
             citySelectionButton = $("[data-meta-name='CityChangeButton']"), //Кнопка выбора горда
             citySearchInput = $("[name='search-city']"), //Поле ввода поиска города
             citySelectionPopup = $("[data-meta-name='CityChangePopup']"),//Всплывающее окно выбора города
             catalogButton = $("[data-meta-name='DesktopHeaderFixed__catalog-menu']"), //Каталог товаров
             wishListButton = $("[data-meta-name='WishlistButton']"); //Кнопка Избранное
+            //footerAll = $("footer"); //Весь подвал сайта
+
+    private final ElementsCollection
+            footerTitles = $$("footer h5"), //Коллекция заголовков подвала
+            footerLinks = $$("footer a"); //Коллекция ссылок подвала
 
 
     @Step("Открытие главной страницы")
@@ -28,14 +35,14 @@ public class MainPage {
 
     @Step("Проверка кнопки входа")
     public MainPage checkLoginButton() {
-        acceptCookiesButton.shouldBe(visible).shouldHave(text("Войти"));
+        loginButton.shouldBe(visible).shouldHave(text("Войти"));
         return this;
 
     }
 
     @Step("Нажатие кнопки логин")
     public MainPage loginButton() {
-        acceptCookiesButton.click();
+        loginButton.click();
         return this;
     }
 
@@ -47,8 +54,8 @@ public class MainPage {
 
     @Step("Принятие cookie-баннера")
     public MainPage acceptCookies() {
-        if (checkLoginButton.isDisplayed()) {
-            checkLoginButton.click();
+        if (acceptCookiesButton.isDisplayed()) {
+            acceptCookiesButton.click();
         }
         return this;
     }
@@ -73,11 +80,28 @@ public class MainPage {
         return this;
     }
 
-    @Step("Проверка наличия кнопки {value}")
+    @Step("Проверка наличия кнопки")
     public MainPage checkButtonAviable(String value) {
         wishListButton.shouldBe(visible);
         return this;
     }
+
+
+
+    @Step("Проверка заголовка  подвала {value}")
+    public MainPage checkFooter(String value) {
+        footerLinks.findBy(text(value)).shouldBe(visible);
+        return this;
+    }
+
+    @Step("Проверка ссылки подвала {value}")
+    public MainPage checkFooter(String[] expectedFooterTitles) {
+        for (String value : expectedFooterTitles) {
+            footerTitles.findBy(text(value)).shouldBe(visible);
+        }
+        return this;
+    }
 }
+
 
 
