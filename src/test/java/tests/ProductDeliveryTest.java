@@ -13,7 +13,7 @@ public class ProductDeliveryTest extends TestBase {
     private final SearchPage searchPage = new SearchPage();
 
     @Test
-    @DisplayName("Поиск товара: {value}")
+    @DisplayName("Проверка оформления доставки товара")
     void productDeliveryTest() {
 
         mainPage.openPage() // Открытие главной страницы и выбор города
@@ -22,8 +22,8 @@ public class ProductDeliveryTest extends TestBase {
                 .acceptCookies();
 
         searchPage.searchItem(ITEM) // Поиск товара
-                .searchList(";jad")
-                .proverkaPoiska(ITEM);
+                .checkSearchResult(ITEM)
+                .CheakSearchList();
 
     }
 }
