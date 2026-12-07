@@ -11,7 +11,7 @@ import static com.codeborne.selenide.Selenide.*;
 public class MainPage {
 
     private final SelenideElement
-            loginButton = $("[data-meta-name='UserButtonContainer']"),
+            loginButton = $("[data-meta-name='UserButtonContainer']"),// Хеадер страницы Журнал, Акции, Конфигуратор, ПК, Доставка, Магазины, Обратная связь
             headerTopLinks = $("[data-meta-name='HeaderTopLinks']"),
             acceptCookiesButton = $(byText("Я согласен")), //Кнопка согласия принития cookies
             citySelectionButton = $("[data-meta-name='CityChangeButton']"), //Кнопка выбора горда
@@ -22,7 +22,6 @@ public class MainPage {
 
     private final ElementsCollection
             footerTitles = $$("footer h5"); //Коллекция заголовков подвала
-
 
     @Step("Открытие главной страницы")
     public MainPage openPage() {
