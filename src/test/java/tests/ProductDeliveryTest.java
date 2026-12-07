@@ -25,7 +25,7 @@ public class ProductDeliveryTest extends TestBase {
                 .checkSearchList(PRODUCTITEMNUMBER);
 
         mainPage.pressButton("Корзина");
-
+        searchPage.orderVerification(); // Проверка добавленного товара
 
     }
 }
