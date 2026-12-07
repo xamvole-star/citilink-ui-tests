@@ -5,8 +5,7 @@ import pages.MainPage;
 import pages.SearchPage;
 import testbase.TestBase;
 
-import static testdata.NavigationTestData.CITY;
-import static testdata.NavigationTestData.ITEM;
+import static testdata.NavigationTestData.*;
 
 public class ProductDeliveryTest extends TestBase {
     private final MainPage mainPage = new MainPage();
@@ -23,7 +22,7 @@ public class ProductDeliveryTest extends TestBase {
 
         searchPage.searchItem(ITEM) // Поиск товара
                 .checkSearchResult(ITEM)
-                .CheakSearchList();
+                .checkSearchList(PRODUCTITEMNUMBER);
 
     }
 }
