@@ -10,7 +10,6 @@ import static testdata.NavigationTestData.*;
 public class NavigationContentTest extends TestBase {
     MainPage mainPage = new MainPage();
 
-
     @Test
     @DisplayName("Проверка элементов навигации Ситилинк")
     void navigationContentTest() {
@@ -33,16 +32,6 @@ public class NavigationContentTest extends TestBase {
                 .checkButtonAviable("Избранное")
                 .checkButtonAviable("Сравнение")
                 .checkButtonAviable("Корзина")
-
-//                // Проверка подвала сайта(Footer)
-//                .checkFooter("Покупателям")
-//                .checkFooterLink(FOOTERTITLESFORCUSTOMERS)
-//                .checkFooter("Информация")
-//                .checkFooterLink(FOOTERTITLESINFORMATION)
-//                .checkFooter("Компания")
-//                .checkFooterLink(FOOTERTITLECOMPANY)
-//                .checkFooter("Контакты")
-
 
                 //Проверка соответсвия ссылок заголовку подвала(Footer)
                 .checkFooterSection("Покупателям", FOOTERTITLESFORCUSTOMERS)

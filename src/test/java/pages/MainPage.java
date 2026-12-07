@@ -3,7 +3,6 @@ package pages;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
-import org.junit.jupiter.api.Disabled;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
@@ -22,12 +21,8 @@ public class MainPage {
             catalogButton = $("[data-meta-name='DesktopHeaderFixed__catalog-menu']"), //Каталог товаров
             headerButtons = loginButton.parent(); //Кнопки Войти, Избранное,Сравнение, Корзина
 
-
-    //footerAll = $("footer"); //Весь подвал сайта
-
     private final ElementsCollection
             footerTitles = $$("footer h5"); //Коллекция заголовков подвала
-//            footerLinks = $$("footer a"); //Коллекция ссылок подвала
 
 
     @Step("Открытие главной страницы")
@@ -94,15 +89,6 @@ public class MainPage {
         footerTitles.findBy(text(value)).scrollTo().shouldBe(visible);
         return this;
     }
-
-//    @Disabled
-//    @Step("Проверка ссылки подвала")
-//    public MainPage checkFooterLink(String[] expectedFooterTitles) {
-//        for (String value : expectedFooterTitles) {
-//            footerLinks.findBy(text(value)).scrollTo().shouldBe(visible);
-//        }
-//        return this;
-//    }
 
     @Step("Провека футера, что все ссылки соответсвуют заголовку")
     public MainPage checkFooterSection(String section, String[] links) {

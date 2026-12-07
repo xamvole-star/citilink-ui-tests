@@ -31,7 +31,7 @@ public class NavigationTestData {
             "Сервисные центры"
     };
 
-    public  static final String[] FOOTERCONTACTSLINK ={
+    public static final String[] FOOTERCONTACTSLINK = {
             "+7 (391) 256-60-01",
             "Адреса магазинов",
             "Задать вопрос",

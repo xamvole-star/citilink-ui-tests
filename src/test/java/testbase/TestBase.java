@@ -1,7 +1,6 @@
 package testbase;
 
 import com.codeborne.selenide.Configuration;
-import pages.MainPage;
 import org.junit.jupiter.api.BeforeAll;
 import org.openqa.selenium.chrome.ChromeOptions;
 
