@@ -22,7 +22,6 @@ public class NavigationTestData {
             "Обратная связь"
     };
 
-
     public static final String[] FOOTERTITLESFORCUSTOMERS = { // Список нижнего футера "Покупателям"
             "Доставка",
             "Гарантия",
@@ -32,6 +31,7 @@ public class NavigationTestData {
             "Корпоративным клиентам",
             "Подбор расходных материалов"
     };
+
     public static final String[] FOOTERTITLESINFORMATION = { // Список нижнего футера "Информация"
             "Акции",
             "Клуб Ситилинк",

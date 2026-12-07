@@ -18,7 +18,7 @@ public class MainPage {
             citySearchInput = $("[name='search-city']"), //Поле ввода поиска города
             citySelectionPopup = $("[data-meta-name='CityChangePopup']"), //Всплывающее окно выбора города
             catalogButton = $("[data-meta-name='DesktopHeaderFixed__catalog-menu']"), //Каталог товаров
-            headerButtons = loginButton.parent(); //Кнопки Войти, Избранное,Сравнение, Корзина
+            headerButtons = $("[data-meta-name='UserButtonContainer']").parent(); //Кнопки Войти, Избранное,Сравнение, Корзина
 
     private final ElementsCollection
             footerTitles = $$("footer h5"); //Коллекция заголовков подвала
@@ -34,6 +34,17 @@ public class MainPage {
         for (String value : buttons) {
             headerButtons.$(byText(value)).shouldBe(visible);
         }
+        return this;
+    }
+
+    @Step("Нажатие кнопки {value}")
+    public MainPage pressButton(String value) {
+        headerButtons.shouldBe(visible).
+                $(byText(value))
+                .shouldBe(enabled)
+                .scrollIntoCenter()
+                .hover()
+                .click();
         return this;
     }
 
@@ -90,7 +101,9 @@ public class MainPage {
                 .parent()
                 .parent();
         for (String value : contactsLink) {
-            contacts.$(byText(value)).scrollTo().shouldBe(visible);
+            contacts.$(byText(value))
+                    .scrollTo()
+                    .shouldBe(visible);
         }
         return this;
     }

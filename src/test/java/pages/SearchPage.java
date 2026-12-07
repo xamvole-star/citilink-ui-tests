@@ -9,11 +9,14 @@ import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.$;
 
 public class SearchPage {
+    private String productName;
+    private String productPrice;
 
     private final SelenideElement
             searchText = $("[name='text']"), // Кнопка поиска товаров на сайте
             searchResult = $("h1"), // Результаты поиска (шапка)
-            productListLayout = $("[data-meta-name='ProductListLayout']"); // Список найденный товаров
+            productListLayout = $("[data-meta-name='ProductListLayout']"), // Список найденный товаров
+            checkCart = $("[data-meta-name='BasketSnippet']"); // Страница загруженной Корзины
 
     private final ElementsCollection
             productTitles = productListLayout.$$("[data-meta-name='Snippet__title']"), // Вся коллекция названий товаров
@@ -37,7 +40,7 @@ public class SearchPage {
         return this;
     }
 
-    @Step("Нахождение {productItemNumber+1} товра и запись значений цены и названия в переменную с добавлением в корзину ")
+    @Step("Добавление товар с индексом {productItemNumber} в корзину ")
     public SearchPage checkSearchList(int productItemNumber) {
         productListLayout.shouldBe(visible); // Проверка загрузки поиска товаров
         productTitles.shouldHave(sizeGreaterThan(0)); // Ожидание загрузки товаров, для исключения ассинхронной загрузки страницы и работы Selenide
@@ -46,21 +49,30 @@ public class SearchPage {
 
         SelenideElement product = productCards.get(productItemNumber);
         productCards.shouldHave(sizeGreaterThan(0)); // Ожидание загрузки хотя бы одной карточки товаров
-        String price = product.$(productPriceSelector).getText();
-        System.out.println("Цена за первый товар" + " " + price);
 
-        String name = product.$(productNameSelector).getText();
-        System.out.println(("Название первого товара" + " " + name));
+        // Для отладки теста
+        productPrice = product.$(productPriceSelector).getText();
+        System.out.println("Цена за первый товар" + " " + productPrice);
 
+        productName = product.$(productNameSelector).getText();
+        System.out.println(("Название первого товара" + " " + productName));
+
+        // Добавление товара в Корзину
         product.$(addToCartSelector)
                 .scrollIntoCenter()
                 .shouldBe(visible)
                 .shouldBe(enabled)
                 .hover().click();
-
         return this;
     }
 
+    @Step("Проверка правильности добавления товара в корзину - сравнение цены и названия")
+    public SearchPage orderVerification() {
+        checkCart.shouldHave(text(productName));
+        checkCart.shouldHave(text(productPrice));
+        return this;
+
+    }
 
 }
 
