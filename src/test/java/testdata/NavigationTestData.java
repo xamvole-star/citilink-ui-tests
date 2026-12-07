@@ -3,6 +3,7 @@ package testdata;
 public class NavigationTestData {
 
     public static final String CITY = "Арсеньев"; // Переменная города
+    public  static final String ITEM = "Ноутбук apple"; // Название товара для поиска
 
     public static final String[] HEADER_BUTTONS = {
             "Войти",

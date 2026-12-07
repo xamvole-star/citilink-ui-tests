@@ -6,6 +6,7 @@ import pages.SearchPage;
 import testbase.TestBase;
 
 import static testdata.NavigationTestData.CITY;
+import static testdata.NavigationTestData.ITEM;
 
 public class ProductDeliveryTest extends TestBase {
     private final MainPage mainPage = new MainPage();
@@ -20,7 +21,9 @@ public class ProductDeliveryTest extends TestBase {
                 .selectCity(CITY)
                 .acceptCookies();
 
-        searchPage.searchItem("Ноутбук apple"); // Поиск товара
+        searchPage.searchItem(ITEM) // Поиск товара
+                .searchList(";jad")
+                .proverkaPoiska(ITEM);
 
     }
 }
