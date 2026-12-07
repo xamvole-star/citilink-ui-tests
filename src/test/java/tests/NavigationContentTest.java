@@ -19,19 +19,11 @@ public class NavigationContentTest extends TestBase {
                 .acceptCookies()
 
                 // Проверка верхней навигации
-                .checkHeaderText("Журнал")
-                .checkHeaderText("Акции")
-                .checkHeaderText("Доставка")
-                .checkHeaderText("Магазины")
-                .checkHeaderText("Конфигуратор ПК")
-                .checkHeaderText("Обратная связь")
+                .checkHeaderText(HEADERMENU)
 
                 // Проверка шапки сайта(Header)
-                .checkLoginButton()
                 .checkCatalog("Каталог товаров")
-                .checkButtonAviable("Избранное")
-                .checkButtonAviable("Сравнение")
-                .checkButtonAviable("Корзина")
+                .checkButtonAvailable(HEADER_BUTTONS)
 
                 //Проверка соответсвия ссылок заголовку подвала(Footer)
                 .checkFooterSection("Покупателям", FOOTERTITLESFORCUSTOMERS)

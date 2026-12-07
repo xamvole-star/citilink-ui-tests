@@ -7,7 +7,6 @@ import io.qameta.allure.Step;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
-import static com.codeborne.selenide.Selenide.open;
 
 public class MainPage {
 
@@ -31,22 +30,19 @@ public class MainPage {
         return this;
     }
 
-    @Step("Проверка кнопки входа")
-    public MainPage checkLoginButton() {
-        loginButton.shouldBe(visible).shouldHave(text("Войти"));
-        return this;
-
-    }
-
-    @Step("Нажатие кнопки логин")
-    public MainPage loginButton() {
-        loginButton.click();
+    @Step("Проверка кнопок шапки сайта")
+    public MainPage checkButtonAvailable(String[] buttons) {
+        for (String value : buttons) {
+            headerButtons.$(byText(value)).shouldBe(visible);
+        }
         return this;
     }
 
-    @Step("Проверка загрузки страницы, загрузка хедеров")
-    public MainPage checkHeaderText(String value) {
-        headerTopLinks.shouldBe(visible).shouldHave(text(value));
+    @Step("Проверка элементов верхней навигации")
+    public MainPage checkHeaderText(String[] headerLink) {
+        for (String value : headerLink) {
+            headerTopLinks.$(byText(value)).shouldBe(visible);
+        }
         return this;
     }
 
@@ -60,37 +56,23 @@ public class MainPage {
 
     @Step("Проверка выбора города {city}")
     public MainPage selectCity(String city) {
-
         if (!citySelectionButton.has(exactText(city))) {
             citySelectionButton.click();
             citySelectionPopup.shouldBe(visible);
             citySearchInput.setValue(city);
             citySelectionPopup.$(byText(city)).click();
-
         }
         citySelectionButton.shouldHave(exactText(city));
         return this;
     }
 
-    @Step("Проверки верхних кнопок меню")
+    @Step("Проверки верхних кнопок меню {catalogName}")
     public MainPage checkCatalog(String catalogName) {
         catalogButton.shouldBe(visible).shouldHave(text(catalogName));
         return this;
     }
 
-    @Step("Проверка наличия кнопки")
-    public MainPage checkButtonAviable(String value) {
-        headerButtons.$(byText(value)).shouldBe(visible);
-        return this;
-    }
-
-    @Step("Проверка заголовка  подвала {value}")
-    public MainPage checkFooter(String value) {
-        footerTitles.findBy(text(value)).scrollTo().shouldBe(visible);
-        return this;
-    }
-
-    @Step("Провека футера, что все ссылки соответсвуют заголовку")
+    @Step("Проверка ссылок раздела подвала: {section}")
     public MainPage checkFooterSection(String section, String[] links) {
         for (String value : links) {
             footerTitles
