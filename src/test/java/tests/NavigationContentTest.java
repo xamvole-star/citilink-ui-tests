@@ -34,20 +34,22 @@ public class NavigationContentTest extends TestBase {
                 .checkButtonAviable("Сравнение")
                 .checkButtonAviable("Корзина")
 
-                // Проверка подвала сайта(Footer)
-                .checkFooter("Покупателям")
-                .checkFooterLink(FOOTERTITLESFORCUSTOMERS)
-                .checkFooter("Информация")
-                .checkFooterLink(FOOTERTITLESINFORMATION)
-                .checkFooter("Компания")
-                .checkFooterLink(FOOTERTITLECOMPANY)
-                .checkFooter("Контакты")
+//                // Проверка подвала сайта(Footer)
+//                .checkFooter("Покупателям")
+//                .checkFooterLink(FOOTERTITLESFORCUSTOMERS)
+//                .checkFooter("Информация")
+//                .checkFooterLink(FOOTERTITLESINFORMATION)
+//                .checkFooter("Компания")
+//                .checkFooterLink(FOOTERTITLECOMPANY)
+//                .checkFooter("Контакты")
 
 
                 //Проверка соответсвия ссылок заголовку подвала(Footer)
                 .checkFooterSection("Покупателям", FOOTERTITLESFORCUSTOMERS)
                 .checkFooterSection("Информация", FOOTERTITLESINFORMATION)
-                .checkFooterSection("Компания", FOOTERTITLECOMPANY);
+                .checkFooterSection("Компания", FOOTERTITLECOMPANY)
+                .checkFooterContacts("Контакты", FOOTERCONTACTSLINK);
+
     }
 
 }

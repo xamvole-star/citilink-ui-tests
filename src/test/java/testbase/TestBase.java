@@ -7,8 +7,6 @@ import org.openqa.selenium.chrome.ChromeOptions;
 
 public class TestBase {
 
-    protected MainPage CitilinkMain = new  MainPage();
-
 
     @BeforeAll
     static void SetupBrowser() {
