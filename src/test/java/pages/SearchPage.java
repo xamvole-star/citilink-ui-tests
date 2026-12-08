@@ -45,19 +45,13 @@ public class SearchPage {
         productListLayout.shouldBe(visible); // Проверка загрузки поиска товаров
         productTitles.shouldHave(sizeGreaterThan(0)); // Ожидание загрузки товаров, для исключения ассинхронной загрузки страницы и работы Selenide
 
-        // Вывод всей карточки первого товара в консоль для проверки и отладки
-
         SelenideElement product = productCards.get(productItemNumber);
         productCards.shouldHave(sizeGreaterThan(0)); // Ожидание загрузки хотя бы одной карточки товаров
 
-        // Для отладки теста
         productPrice = product.$(productPriceSelector).getText();
-        System.out.println("Цена за первый товар" + " " + productPrice);
-
         productName = product.$(productNameSelector).getText();
-        System.out.println(("Название первого товара" + " " + productName));
 
-        // Добавление товара в Корзину
+         // Добавление товара в Корзину
         product.$(addToCartSelector)
                 .scrollIntoCenter()
                 .shouldBe(visible)

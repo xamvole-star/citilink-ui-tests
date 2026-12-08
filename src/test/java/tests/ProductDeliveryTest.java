@@ -22,7 +22,7 @@ public class ProductDeliveryTest extends TestBase {
 
         searchPage.searchItem(ITEM) // Поиск товара
                 .checkSearchResult(ITEM)
-                .checkSearchList(PRODUCTITEMNUMBER);
+                .checkSearchList(PRODUCT_ITEM_NUMBER);
 
         mainPage.pressButton("Корзина");
         searchPage.orderVerification(); // Проверка добавленного товара
