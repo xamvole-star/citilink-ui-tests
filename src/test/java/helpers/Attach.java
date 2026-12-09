@@ -1,11 +1,15 @@
 package helpers;
 
+import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
 import io.qameta.allure.Attachment;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 
+import java.io.IOException;
+import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
@@ -36,11 +40,43 @@ public class Attach {
         );
     }
 
-    @Attachment(value = "Video", type = "text/html", fileExtension = ".html")
-    public static String addVideo() {
-        return "<html><body><video width='100%' height='100%' controls autoplay><source src='"
-                + getVideoUrl()
-                + "' type='video/mp4'></video></body></html>";
+    @Attachment(value = "Видео теста", type = "video/mp4", fileExtension = ".mp4")
+    public static byte[] addVideo(String videoName) throws IOException {
+        URL videoUrl = URI.create(Configuration.remote)
+                .resolve("/video/" + videoName)
+                .toURL();
+
+        for (int attempt = 1; attempt <= 10; attempt++) {
+            HttpURLConnection connection =
+                    (HttpURLConnection) videoUrl.openConnection();
+            connection.setConnectTimeout(5_000);
+            connection.setReadTimeout(30_000);
+
+            try {
+                int status = connection.getResponseCode();
+
+                if (status == 200) {
+                    try (var stream = connection.getInputStream()) {
+                        return stream.readAllBytes();
+                    }
+                }
+
+                if (status != 404 || attempt == 10) {
+                    throw new IOException("HTTP " + status + " при скачивании " + videoUrl);
+                }
+            } finally {
+                connection.disconnect();
+            }
+
+            try {
+                Thread.sleep(1_000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new IOException("Ожидание видео прервано", e);
+            }
+        }
+
+        throw new IOException("Видео не появилось: " + videoUrl);
     }
 
     public static URL getVideoUrl() {
