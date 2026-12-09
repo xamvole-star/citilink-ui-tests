@@ -30,6 +30,7 @@ public class TestBase {
         if (WebDriverRunner.hasWebDriverStarted()) {
             Attach.screenshotAs("Состояние страницы в конце теста");
             Attach.pageSource();
+            Attach.browserConsoleLogs();
         }
     }
 
