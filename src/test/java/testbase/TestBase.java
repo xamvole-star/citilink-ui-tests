@@ -2,6 +2,9 @@ package testbase;
 
 import com.codeborne.selenide.Configuration;
 
+import com.codeborne.selenide.WebDriverRunner;
+import helpers.Attach;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.openqa.selenium.chrome.ChromeOptions;
 
@@ -20,5 +23,16 @@ public class TestBase {
         options.addArguments("--disable-blink-features=AutomationControlled");
         options.setCapability("webSocketUrl", true);
         Configuration.browserCapabilities = options;
+
     }
+    @AfterEach
+    void attachScreenshot() {
+        if (WebDriverRunner.hasWebDriverStarted()) {
+            Attach.screenshotAs("Состояние страницы в конце теста");
+            Attach.pageSource();
+        }
+    }
+
 }
+
+
