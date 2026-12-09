@@ -41,7 +41,7 @@ public class SearchPage {
     }
 
     @Step("Добавление товар с индексом {productItemNumber} в корзину ")
-    public SearchPage checkSearchList(int productItemNumber) {
+    public SearchPage addProductToCart(int productItemNumber) {
         productListLayout.shouldBe(visible); // Проверка загрузки поиска товаров
         productTitles.shouldHave(sizeGreaterThan(0)); // Ожидание загрузки товаров, для исключения ассинхронной загрузки страницы и работы Selenide
 
@@ -51,7 +51,7 @@ public class SearchPage {
         productPrice = product.$(productPriceSelector).getText();
         productName = product.$(productNameSelector).getText();
 
-         // Добавление товара в Корзину
+        // Добавление товара в Корзину
         product.$(addToCartSelector)
                 .scrollIntoCenter()
                 .shouldBe(visible)
@@ -66,6 +66,13 @@ public class SearchPage {
         checkCart.shouldHave(text(productPrice));
         return this;
 
+    }
+
+    @Step("Проверка сообщения об отсутствии товаров по запросу «{value}»")
+    public SearchPage checkNoSearchResults(String value) {
+        searchResult.shouldBe(visible)
+                .shouldHave(exactText("По Вашему запросу «" + value + "» ничего не найдено."));
+        return this;
     }
 
 }

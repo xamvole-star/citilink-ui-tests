@@ -16,7 +16,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
 public class TestBase {
-    private static final boolean USE_SELENOID = true;
+    private static final boolean USE_SELENOID = true; // Если false - запускает тест в локальном бразуере, иначе в Selenoid
     private static final DateTimeFormatter VIDEO_DATE_FORMAT =
             DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss-SSS");
     private String videoName;
@@ -33,7 +33,8 @@ public class TestBase {
         options.addArguments("--disable-blink-features=AutomationControlled");
 
         if (USE_SELENOID) {
-            Configuration.remote = "http://127.0.0.1:4444/wd/hub";
+//            Configuration.remote = "http://127.0.0.1:4444/wd/hub"; // запуск на selenid UI
+            Configuration.remote = System.getenv().getOrDefault("SELENOID_URL", "http://127.0.0.1:4444/wd/hub"); // Если не передано значение SELENOID_URL, используем запуск selenid UI
             Configuration.browserVersion = "158.0";
             Configuration.holdBrowserOpen = false;
             options.setCapability("webSocketUrl", false);

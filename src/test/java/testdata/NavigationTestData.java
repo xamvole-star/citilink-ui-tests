@@ -4,6 +4,7 @@ public class NavigationTestData {
 
     public static final String CITY = "Арсеньев"; // Переменная города
     public static final String ITEM = "Ноутбук apple"; // Название товара для поиска
+    public static final String MISSING_ITEM = "абракадабра";
     public static final int PRODUCT_ITEM_NUMBER = 0; // номер карточки товара в поиске
 
     public static final String[] HEADER_BUTTONS = {
