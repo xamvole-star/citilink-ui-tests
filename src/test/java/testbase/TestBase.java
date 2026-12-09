@@ -1,7 +1,6 @@
 package testbase;
 
 import com.codeborne.selenide.Configuration;
-
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.WebDriverRunner;
 import helpers.Attach;
@@ -18,7 +17,8 @@ import java.util.Map;
 
 public class TestBase {
     private static final boolean USE_SELENOID = true;
-    private static final DateTimeFormatter VIDEO_DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss-SSS");
+    private static final DateTimeFormatter VIDEO_DATE_FORMAT =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss-SSS");
     private String videoName;
 
     @BeforeAll
@@ -29,24 +29,20 @@ public class TestBase {
         Configuration.baseUrl = "https://www.citilink.ru";
         Configuration.pageLoadStrategy = "eager";
 
-        ChromeOptions options = new ChromeOptions(); // создаем новый объект для обхода ботов
+        ChromeOptions options = new ChromeOptions();
         options.addArguments("--disable-blink-features=AutomationControlled");
 
         if (USE_SELENOID) {
             Configuration.remote = "http://127.0.0.1:4444/wd/hub";
             Configuration.browserVersion = "158.0";
             Configuration.holdBrowserOpen = false;
-
             options.setCapability("webSocketUrl", false);
-
         } else {
             Configuration.remote = null;
             Configuration.browserVersion = "";
             options.setCapability("webSocketUrl", true);
         }
-
         Configuration.browserCapabilities = options;
-
     }
 
     @AfterEach
@@ -84,8 +80,4 @@ public class TestBase {
             System.out.println("Видео теста: http://127.0.0.1:4444/video/" + videoName);
         }
     }
-
-
 }
-
-
