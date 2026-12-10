@@ -16,7 +16,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
 public class TestBase {
-    private static final boolean USE_SELENOID = true; // Если false - запускает тест в локальном бразуере, иначе в Selenoid
+    private static final boolean USE_SELENOID = false; // Если false - запускает тест в локальном бразуере, иначе в Selenoid
     private static final DateTimeFormatter VIDEO_DATE_FORMAT =
             DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss-SSS");
     private String videoName;

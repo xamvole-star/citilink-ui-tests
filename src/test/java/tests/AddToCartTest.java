@@ -14,7 +14,7 @@ public class AddToCartTest extends TestBase {
     private final SearchPage searchPage = new SearchPage();
 
     @Test
-    @DisplayName("В корзине отображаются название и цена выбранного товара")
+    @DisplayName("Выбор города, поиск товара, добавление в корзину, проверка добавленного товара")
     void productDeliveryTest() {
 
         mainPage.openPage() // Открытие главной страницы и выбор города
@@ -45,6 +45,28 @@ public class AddToCartTest extends TestBase {
         searchPage.searchItem(MISSING_ITEM) // Поиск товара
                 .checkNoSearchResults(MISSING_ITEM);
     }
+
+    @Test
+    @DisplayName("Удаление товара из корзины")
+    void removeProductFromCartTest() {
+
+        mainPage.openPage()
+                .acceptCookies()
+                .selectCity(CITY)
+                .acceptCookies();
+
+        searchPage.searchItem(ITEM)
+                .checkSearchResult(ITEM)
+                .addProductToCart(PRODUCT_ITEM_NUMBER);
+
+        mainPage.pressButton("Корзина");
+
+        searchPage.orderVerification()
+                .deleteItem()
+                .checkEmptyCart();
+
+    }
+
 }
 
 

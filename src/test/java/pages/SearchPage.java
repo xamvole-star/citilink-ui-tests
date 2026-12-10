@@ -16,7 +16,9 @@ public class SearchPage {
             searchText = $("[name='text']"), // Кнопка поиска товаров на сайте
             searchResult = $("h1"), // Результаты поиска (шапка)
             productListLayout = $("[data-meta-name='ProductListLayout']"), // Список найденный товаров
-            checkCart = $("[data-meta-name='BasketSnippet']"); // Страница загруженной Корзины
+            checkCart = $("[data-meta-name='BasketSnippet']"), // Страница загруженной Корзины
+            deleteAction = $("[data-meta-name='DeleteAction']"), // Кнопка удаления товаров
+            emptyCart = $("[class*='EmptyBasketLayout_Title']"); // Локатор пустой корзины
 
     private final ElementsCollection
             productTitles = productListLayout.$$("[data-meta-name='Snippet__title']"), // Вся коллекция названий товаров
@@ -72,6 +74,18 @@ public class SearchPage {
     public SearchPage checkNoSearchResults(String value) {
         searchResult.shouldBe(visible)
                 .shouldHave(exactText("По Вашему запросу «" + value + "» ничего не найдено."));
+        return this;
+    }
+
+    @Step("Удаление товара из корзины")
+    public SearchPage deleteItem() {
+        deleteAction.shouldBe(visible).shouldBe(enabled).click();
+        return this;
+    }
+
+    @Step("Проверка пустой корзины")
+    public SearchPage checkEmptyCart() {
+        emptyCart.shouldBe(visible).shouldHave(text("В корзине нет товаров"));
         return this;
     }
 
