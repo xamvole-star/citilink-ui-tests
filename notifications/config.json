@@ -9,15 +9,22 @@
     "allureResultsFolder": "build/allure-results/",
     "enableChart": true,
     "enableSuitesPublishing": true,
+    "darkMode": true,
     "chart": {
       "mode": "collage",
+      "layout": "grid",
       "panels": [
         [
-          "pie"
+          "pie",
+          "testingPyramid"
+        ],
+        [
+          "durations"
         ]
       ],
-      "width": 700,
-      "height": 500
+      "pyramidFallback": "suites",
+      "width": 1000,
+      "height": 800
     }
   },
   "telegram": {
