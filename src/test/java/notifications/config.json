@@ -1,0 +1,27 @@
+{
+  "base": {
+    "project": "Citilink UI Tests",
+    "environment": "Jenkins",
+    "comment": "Автоматизированное UI-тестирование Ситилинк",
+    "reportLink": "http://localhost:8080/job/citilink-ui-test/lastBuild/allure/",
+    "language": "ru",
+    "allureFolder": "allure-report/",
+    "allureResultsFolder": "build/allure-results/",
+    "enableChart": true,
+    "enableSuitesPublishing": true,
+    "chart": {
+      "mode": "collage",
+      "panels": [
+        [
+          "pie"
+        ]
+      ],
+      "width": 700,
+      "height": 500
+    }
+  },
+  "telegram": {
+    "token": "",
+    "chat": ""
+  }
+}
