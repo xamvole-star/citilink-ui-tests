@@ -1,6 +1,9 @@
 package tests;
 
 import helpers.Attach;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.junit.jupiter.api.*;
 import pages.MainPage;
 import pages.SearchPage;
@@ -14,6 +17,7 @@ public class AddToCartTest extends TestBase {
     private final SearchPage searchPage = new SearchPage();
 
     @Test
+    @Feature("Корзина")
     @DisplayName("Выбор города, поиск товара, добавление в корзину, проверка добавленного товара")
     void productDeliveryTest() {
 
@@ -35,6 +39,7 @@ public class AddToCartTest extends TestBase {
     }
 
     @Test
+    @Feature("Поиск")
     @DisplayName("При поиске несуществующего товара отображается сообщение об отсутствии результатов")
     void negativeTest() {
         mainPage.openPage()
@@ -47,6 +52,8 @@ public class AddToCartTest extends TestBase {
     }
 
     @Test
+    @Feature("Корзина")
+    @Severity(SeverityLevel.CRITICAL)
     @DisplayName("Удаление товара из корзины")
     void removeProductFromCartTest() {
 

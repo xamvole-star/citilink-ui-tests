@@ -4,6 +4,8 @@ import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.WebDriverRunner;
 import helpers.Attach;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Owner;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,6 +17,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
+@Owner("Elovskiy Maxim")
+@Epic("Интернет-магазин Ситилинк")
 public class TestBase {
     private static final boolean USE_SELENOID = false; // Если false - запускает тест в локальном бразуере, иначе в Selenoid
     private static final DateTimeFormatter VIDEO_DATE_FORMAT =
@@ -24,7 +28,7 @@ public class TestBase {
     @BeforeAll
     static void SetupBrowser() {
         Configuration.browserSize = "1920x1080";
-        Configuration.holdBrowserOpen = true; // для отладки
+        Configuration.holdBrowserOpen = false; // для отладки
         Configuration.timeout = 10000;
         Configuration.baseUrl = "https://www.citilink.ru";
         Configuration.pageLoadStrategy = "eager";

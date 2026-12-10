@@ -1,5 +1,7 @@
 package tests;
 
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import pages.MainPage;
@@ -7,10 +9,12 @@ import testbase.TestBase;
 
 import static testdata.NavigationTestData.*;
 
+@Epic("Интернет магазин citilink")
 public class NavigationContentTest extends TestBase {
     MainPage mainPage = new MainPage();
 
     @Test
+    @Feature("Навигация")
     @DisplayName("Проверка элементов навигации Ситилинк")
     void navigationContentTest() {
         mainPage.openPage()
