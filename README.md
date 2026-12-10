@@ -10,11 +10,12 @@
   <a href="https://aerokube.com/selenoid/"><img src="src/test/resources/images/icons/selenoid.svg" height="44" width="44" alt="Selenoid" title="Selenoid"></a>
   <a href="https://www.jenkins.io/"><img src="src/test/resources/images/icons/jenkins.svg" height="44" width="44" alt="Jenkins" title="Jenkins"></a>
   <a href="https://allurereport.org/"><img src="src/test/resources/images/icons/allure.svg" height="44" width="44" alt="Allure Report" title="Allure Report"></a>
+  <a href="https://telegram.org/"><img src="src/test/resources/images/icons/telegram.svg" height="44" width="44" alt="Telegram" title="Telegram"></a>
 </p>
 
-<p align="center">Java · JUnit Jupiter 6 · Selenide · Gradle · Selenoid · Jenkins · Allure Report</p>
+<p align="center">Java · JUnit Jupiter 6 · Selenide · Gradle · Selenoid · Jenkins · Allure Report · Telegram</p>
 
-[Сценарии](#что-проверяют-тесты) · [Как запустить](#запуск) · [Пример отчёта Allure](#что-видно-в-allure)
+[Сценарии](#что-проверяют-тесты) · [Как запустить](#запуск) · [Пример отчёта Allure](#что-видно-в-allure) · [Запуск в Jenkins](#запуск-в-jenkins) · [Уведомления в Telegram](#уведомления-в-telegram)
 
 <a name="что-проверяют-тесты"></a>
 
@@ -65,3 +66,44 @@
 Когда Chrome работает в Selenoid (`USE_SELENOID = true`), Selenoid записывает видео даже при запуске теста из IntelliJ IDEA на своём компьютере. После закрытия браузерной сессии тест скачивает MP4 и прикладывает его к отчёту. При запуске установленного на компьютере Chrome (`USE_SELENOID = false`) тест сохраняет скриншот, HTML страницы и логи консоли.
 
 Имя MP4 содержит дату и время начала теста с точностью до миллисекунд и имя Java-метода. Например, `2026-12-09_22-08-30-521_navigationContentTest.mp4` - запись метода `navigationContentTest` за 9 декабря в 22:08:30.521. По имени метода удобно найти его записи в Selenoid, а по времени - выбрать нужный прогон.
+
+
+<a name="запуск-в-jenkins"></a>
+
+**Запуск в Jenkins**
+
+Jenkins получает код из ветки `main` репозитория GitHub и запускает все тесты через Gradle Wrapper. Браузер открывается в Selenoid, а его адрес передаётся через переменную окружения `SELENOID_URL`.
+
+В Jenkins, запущенном в Docker на Windows, шаг сборки выглядит так:
+
+```bash
+export SELENOID_URL=http://host.docker.internal:4444/wd/hub
+chmod +x gradlew
+./gradlew clean test
+```
+
+После выполнения тестов Jenkins формирует отчёт Allure из папки `build/allure-results`. Отчёт доступен на странице сборки по ссылке **Allure Report**, а его архив `allure-report.zip` можно скачать из артефактов сборки.
+
+На скриншоте показана первая успешная сборка от 10 декабря 2026 года. Сборка вместе с публикацией отчёта заняла 55 секунд.
+
+![Успешная сборка Jenkins и архив отчёта Allure](src/test/resources/images/jenkins-build.jpg)
+
+В отчёте Allure, открытом из Jenkins, видны номер сборки, длительность прогона и результаты всех трёх сценариев. Все тесты прошли, время прогона - около 43 секунд.
+
+![Результаты первого запуска в Jenkins - три успешных теста](src/test/resources/images/jenkins-allure-overview.jpg)
+
+В отчёте негативного сценария поиска видны шаги теста, переданные параметры и четыре вложения. Видео в формате MP4 можно воспроизвести прямо в отчёте Jenkins или скачать вместе с остальными материалами теста.
+
+![Шаги негативного сценария поиска и вложения Allure в Jenkins](src/test/resources/images/jenkins-allure-test-details.jpg)
+
+<a name="уведомления-в-telegram"></a>
+
+**Уведомления в Telegram**
+
+После формирования отчёта Allure Jenkins запускает библиотеку [Allure Notifications](https://github.com/qa-guru/allure-notifications) версии 5.1.2. Отправка настроена в послесборочной операции **Post build task**. Токен бота и идентификатор чата хранятся в Jenkins Credentials и передаются через переменные окружения `BOT_TOKEN` и `CHAT_ID`, а не записываются в репозиторий.
+
+В Telegram приходит сообщение с круговой диаграммой успешности, длительностью прогона, количеством тестов и результатами каждого тестового набора. В уведомлении также указана ссылка на отчёт Allure. Для открытия отчёта с другого устройства Jenkins должен быть доступен по сетевому адресу вместо `localhost`.
+
+На примере уведомления все три сценария прошли успешно: два теста из `AddToCartTest` и один из `NavigationContentTest`.
+
+<p align="center"><img src="src/test/resources/images/telegram.jpg" alt="Уведомление Telegram о результатах тестирования Ситилинка" width="437"></p>
