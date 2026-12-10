@@ -8,10 +8,11 @@
   <a href="https://gradle.org/"><img src="src/test/resources/images/icons/gradle.svg" height="44" width="44" alt="Gradle" title="Gradle"></a>
   <a href="https://selenide.org/"><img src="src/test/resources/images/icons/selenide.svg" height="44" width="44" alt="Selenide" title="Selenide"></a>
   <a href="https://aerokube.com/selenoid/"><img src="src/test/resources/images/icons/selenoid.svg" height="44" width="44" alt="Selenoid" title="Selenoid"></a>
+  <a href="https://www.jenkins.io/"><img src="src/test/resources/images/icons/jenkins.svg" height="44" width="44" alt="Jenkins" title="Jenkins"></a>
   <a href="https://allurereport.org/"><img src="src/test/resources/images/icons/allure.svg" height="44" width="44" alt="Allure Report" title="Allure Report"></a>
 </p>
 
-<p align="center">Java · JUnit Jupiter 6 · Selenide · Gradle · Selenoid · Allure Report</p>
+<p align="center">Java · JUnit Jupiter 6 · Selenide · Gradle · Selenoid · Jenkins · Allure Report</p>
 
 [Сценарии](#что-проверяют-тесты) · [Как запустить](#запуск) · [Пример отчёта Allure](#что-видно-в-allure)
 
@@ -25,7 +26,7 @@
 | Поиск ноутбука во Владивостоке и добавление в корзину | Название и цена товара из выдачи по запросу «Ноутбук apple» совпадают в карточке и корзине. Цена считывается с сайта во время теста. |
 | Поиск «абракадабра» во Владивостоке | В заголовке появляется сообщение «По Вашему запросу «абракадабра» ничего не найдено.» |
 
-Сценарии описаны в [NavigationContentTest](src/test/java/tests/NavigationContentTest.java) и [AddToCartTest](src/test/java/tests/AddToCartTest.java). Действия с элементами вынесены в [Page Object](src/test/java/pages), значение `CITY = "Владивосток"` и поисковые запросы — в [тестовые данные](src/test/java/testdata/NavigationTestData.java).
+Сценарии описаны в [NavigationContentTest](src/test/java/tests/NavigationContentTest.java) и [AddToCartTest](src/test/java/tests/AddToCartTest.java). Действия с элементами вынесены в [Page Object](src/test/java/pages), значение `CITY = "Владивосток"` и поисковые запросы - в [тестовые данные](src/test/java/testdata/NavigationTestData.java).
 
 <a name="запуск"></a>
 
@@ -33,10 +34,10 @@
 
 Понадобятся JDK 17 или выше и доступ к сайту Ситилинка. Режим запуска задаёт флаг `USE_SELENOID` в [TestBase.java](src/test/java/testbase/TestBase.java).
 
-| Режим | Подготовка |
-| --- | --- |
-| Локальный Chrome | Установите Chrome и задайте `USE_SELENOID = false`. |
-| Chrome в Selenoid (по умолчанию) | При `USE_SELENOID = true` требуется запущенный Selenoid с Chrome 158.0. Адрес по умолчанию — `http://127.0.0.1:4444/wd/hub`. Другой адрес можно передать через переменную окружения `SELENOID_URL`. Для записи MP4 нужен видеорекордер Selenoid. |
+| Режим | Подготовка                                                                                                                                                                                                                                       |
+| --- |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Локальный Chrome | Установите Chrome и задайте `USE_SELENOID = false`.                                                                                                                                                                                              |
+| Chrome в Selenoid (по умолчанию) | При `USE_SELENOID = true` требуется запущенный Selenoid с Chrome 158.0. Адрес по умолчанию - `http://127.0.0.1:4444/wd/hub`. Другой адрес можно передать через переменную окружения `SELENOID_URL`. Для записи MP4 нужен видеорекордер Selenoid. |
 
 Из корня проекта в Windows PowerShell:
 
@@ -51,18 +52,16 @@
 
 **Что видно в Allure**
 
-В **Overview** виден результат всего прогона. На примере ниже три сценария прошли за 57 секунд. Скриншоты сделаны во время локального прогона до перехода на Владивосток.
+В **Overview** показан прогон от 10 декабря 2026 года. Все три теста прошли за 48 секунд. Два сценария относятся к классу `AddToCartTest`, один - к `NavigationContentTest`.
 
-![Обзор Allure с результатами трёх тестов](src/test/resources/images/allure-overview.jpg)
+![Обзор Allure за 10 декабря 2026 года - три теста прошли](src/test/resources/images/allure-overview.jpg)
 
-В **Suites** можно открыть отдельный тест и развернуть его шаги. В сценарии с корзиной два текстовых вложения сохраняют выбранный город и поисковый запрос. Например, для текущих тестовых данных это «Владивосток» и «Ноутбук apple».
+В **Suites** открыт тест навигации. В его шагах видны выбор Владивостока, проверка кнопок в шапке и ссылок в подвале. В разделе **Tear down** доступны четыре вложения: скриншот страницы, её HTML, логи консоли браузера и «Видео теста» (706,1 КиБ).
 
-**Вложения и видеозапись**
+![Шаги теста навигации во Владивостоке и четыре вложения](src/test/resources/images/allure-test-details.jpg)
 
-В **Tear down** собраны скриншот страницы в конце теста, HTML страницы и логи консоли браузера. При запуске через Selenoid здесь же можно открыть **«Видео теста»** и посмотреть весь сценарий.
+**Как найти видео нужного запуска**
 
-![Шаги проверки навигации и четыре вложения в Allure, включая MP4](src/test/resources/images/allure-test-details.jpg)
+Когда Chrome работает в Selenoid (`USE_SELENOID = true`), Selenoid записывает видео даже при запуске теста из IntelliJ IDEA на своём компьютере. После закрытия браузерной сессии тест скачивает MP4 и прикладывает его к отчёту. При запуске установленного на компьютере Chrome (`USE_SELENOID = false`) тест сохраняет скриншот, HTML страницы и логи консоли.
 
-Перед каждым тестом проект задаёт имя записи в Selenoid. Например, файл `2026-12-09_22-08-30-521_navigationContentTest.mp4` относится к методу `navigationContentTest`, запущенному 9 декабря 2026 года в 22:08:30.521. Дата и время берутся с машины, на которой запущены тесты.
-
-Если один тест запускали несколько раз за вечер, по имени метода можно найти все его записи, а по времени — выбрать нужную попытку. После завершения сессии проект скачивает MP4 из Selenoid и прикладывает сам файл к результату этого запуска в Allure.
+Имя MP4 содержит дату и время начала теста с точностью до миллисекунд и имя Java-метода. Например, `2026-12-09_22-08-30-521_navigationContentTest.mp4` - запись метода `navigationContentTest` за 9 декабря в 22:08:30.521. По имени метода удобно найти его записи в Selenoid, а по времени - выбрать нужный прогон.
