@@ -3,6 +3,7 @@ package tests;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import pages.MainPage;
 import testbase.TestBase;
@@ -16,6 +17,9 @@ public class NavigationContentTest extends TestBase {
     @Test
     @Feature("Навигация")
     @DisplayName("Проверка элементов навигации Ситилинк")
+    @Tag("smoke")
+    @Tag("regression")
+    @Tag("navigation")
     void navigationContentTest() {
         mainPage.openPage()
                 .acceptCookies()

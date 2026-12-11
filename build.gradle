@@ -22,15 +22,16 @@ repositories {
 }
 
 dependencies {
-    testImplementation("com.codeborne:selenide:7.18.2",
+    testImplementation(
+            "com.codeborne:selenide:7.18.2",
             "org.junit.jupiter:junit-jupiter:6.1.3",
             'org.seleniumhq.selenium:selenium-java:4.50.0',
             'org.assertj:assertj-core:4.0.0-M1',
             'org.apache.poi:poi-ooxml:5.2.3',
             'org.slf4j:slf4j-simple:2.0.9',
             "com.github.javafaker:javafaker:1.0.2",
-            'io.qameta.allure:allure-selenide:3.1.1')
-
+            'io.qameta.allure:allure-selenide:3.1.1'
+    )
 
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:6.1.3'
     testRuntimeOnly "org.junit.platform:junit-platform-launcher:6.1.3"
@@ -41,6 +42,30 @@ dependencies {
 tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'
 }
+
+// Запуск всех тестов или выбранной группы через параметр Gradle
 test {
-    useJUnitPlatform()
+    String tag = providers.gradleProperty("tag").getOrElse("all")
+
+    useJUnitPlatform {
+        if (tag != "all") {
+            includeTags(tag)
+        }
+    }
+}
+
+// Создание отдельных задач для запуска тестов по тегам
+["smoke", "regression", "cart", "search", "navigation"].each { testTag ->
+
+    tasks.register("${testTag}Test", Test) {
+        group = 'verification'
+        description = "Запуск тестов с тегом ${testTag}"
+
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath
+
+        useJUnitPlatform {
+            includeTags(testTag)
+        }
+    }
 }

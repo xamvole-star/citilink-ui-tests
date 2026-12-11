@@ -19,6 +19,9 @@ public class AddToCartTest extends TestBase {
     @Test
     @Feature("Корзина")
     @DisplayName("Выбор города, поиск товара, добавление в корзину, проверка добавленного товара")
+    @Tag("smoke")
+    @Tag("regression")
+    @Tag("cart")
     void productDeliveryTest() {
 
         mainPage.openPage() // Открытие главной страницы и выбор города
@@ -40,7 +43,9 @@ public class AddToCartTest extends TestBase {
 
     @Test
     @Feature("Поиск")
-    @DisplayName("При поиске несуществующего товара отображается сообщение об отсутствии результатов")
+    @DisplayName("Негативный поиск")
+    @Tag("regression")
+    @Tag("search")
     void negativeTest() {
         mainPage.openPage()
                 .acceptCookies()
@@ -55,6 +60,8 @@ public class AddToCartTest extends TestBase {
     @Feature("Корзина")
     @Severity(SeverityLevel.CRITICAL)
     @DisplayName("Удаление товара из корзины")
+    @Tag("regression")
+    @Tag("cart")
     void removeProductFromCartTest() {
 
         mainPage.openPage()

@@ -13,7 +13,7 @@
   <a href="https://telegram.org/"><img src="src/test/resources/images/icons/telegram.svg" height="44" width="44" alt="Telegram" title="Telegram"></a>
 </p>
 
-<p align="center">Java · JUnit Jupiter 6 · Selenide · Gradle · Selenoid · Jenkins · Allure Report · Telegram</p>
+<p align="center">Java ·  JUnit · Selenide · Gradle · Selenoid · Jenkins · Allure Report · Telegram</p>
 
 [Сценарии](#сценарии) · [Запуск](#запуск) · [Jenkins](#jenkins) · [Allure](#allure) · [Telegram](#telegram)
 
